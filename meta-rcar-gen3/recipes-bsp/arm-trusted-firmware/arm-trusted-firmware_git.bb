@@ -21,6 +21,10 @@ PLATFORM = "rcar"
 ATFW_OPT ?= ""
 ATFW_CONF ?= ""
 
+# GCC 16 (Yocto 6.1) flags new warnings in the v2.9 Renesas DDR code (drivers/renesas/common/ddr/ddr_b/boot_init_dram.c:1776)
+# bypass "all warnings being treated as errors" (ATF Makefile: E=0 drops -Werror)
+EXTRA_OEMAKE:append = " E=0"
+
 # IPL build options for H3/E3/M3/M3N/D3
 ATFW_OPT_LOSSY = "${@oe.utils.conditional("USE_MULTIMEDIA", "1", "RCAR_LOSSY_ENABLE=1", "", d)}"
 ATFW_OPT_BOOTMODE = "${@oe.utils.conditional("USE_EMMC_BOOTMODE", "1", "RCAR_SA6_TYPE=1", "", d)}"
