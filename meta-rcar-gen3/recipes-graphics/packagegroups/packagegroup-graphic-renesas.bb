@@ -1,5 +1,5 @@
 SUMMARY = "Renesas package group for Weston"
-LICENSE = "CLOSED & MIT"
+LICENSE = "MIT"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 inherit packagegroup
