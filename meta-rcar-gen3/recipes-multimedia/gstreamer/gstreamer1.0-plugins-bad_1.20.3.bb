@@ -5,7 +5,7 @@ require gstreamer.inc
 
 SUMMARY = "'Bad' GStreamer plugins and helper libraries "
 
-LICENSE = "LGPL-2.1-or-later & GPL-2.0-or-later"
+LICENSE = "GPL-2.0-or-later AND LGPL-2.1-or-later"
 LIC_FILES_CHKSUM = "file://COPYING;md5=4fbd65380cdd255951079008b364516c"
 
 SRC_URI = "${RENESAS_GST_URL}"

@@ -1,5 +1,5 @@
 DESCRIPTION = "ADSP Driver for Linux"
-LICENSE = "GPL-2.0-only & MIT"
+LICENSE = "GPL-2.0-only AND MIT"
 
 LIC_FILES_CHKSUM = " \
     file://COPYING;md5=55979d94ccbb973fdea772250e0c54d6 \

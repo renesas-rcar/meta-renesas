@@ -1,6 +1,6 @@
 DESCRIPTION = "ALAC decoder library"
 SECTION = "libs"
-LICENSE = "Apache-2.0 & APSL-2.0"
+LICENSE = "APSL-2.0 AND Apache-2.0"
 LIC_FILES_CHKSUM = " \
     file://LICENSE;md5=5cf67868b9e038eccb149ec80809d9f5 \
     file://APPLE_LICENSE.txt;md5=b180a94f894d2a868d40ea43da2bbaba \

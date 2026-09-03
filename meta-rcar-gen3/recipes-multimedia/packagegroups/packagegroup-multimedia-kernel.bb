@@ -1,5 +1,5 @@
 SUMMARY = "Multimedia kernel modules package groups"
-LICENSE = "GPL-2.0-only & MIT"
+LICENSE = "GPL-2.0-only AND MIT"
 
 require include/omx-control.inc
 
