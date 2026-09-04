@@ -1,6 +1,6 @@
 DESCRIPTION = "OSS packages for S4 development & testing"
 
-LICENSE = "BSD-3-Clause & GPL-2.0-or-later & LGPL-2.0-or-later"
+LICENSE = "BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.0-or-later"
 
 PACKAGE_ARCH = "${TUNE_PKGARCH}"
 
