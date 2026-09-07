@@ -1,5 +1,6 @@
 DESCRIPTION = "DVD Encryption Library for Linux RCar Gen3"
-LICENSE = "CLOSED"
+LICENSE = "LicenseRef-Renesas-Proprietary"
+LIC_FILES_CHKSUM = "file://${RENESAS_LICENSE_DIR}/LicenseRef-Renesas-Proprietary;md5=64fdae4c9ea886495109ff542c136143"
 
 require include/rcar-gen3-path-common.inc
 

@@ -1,5 +1,6 @@
 DESCRIPTION = "PowerVR GPU user module"
-LICENSE = "CLOSED"
+LICENSE = "LicenseRef-Renesas-Proprietary"
+LIC_FILES_CHKSUM = "file://${RENESAS_LICENSE_DIR}/LicenseRef-Renesas-Proprietary;md5=64fdae4c9ea886495109ff542c136143"
 
 require include/gles-control.inc
 require include/rcar-gen3-path-common.inc
@@ -29,7 +30,8 @@ INITSCRIPT_NAME = "pvrinit"
 INITSCRIPT_PARAMS = "start 7 5 2 . stop 62 0 1 6 ."
 SYSTEMD_SERVICE:${PN} = "rc.pvr.service"
 
-do_populate_lic[noexec] = "1"
+# gles-user-module can't keep both the new LICENSE and the do_populate_lic[noexec].
+# Remove do_populate_lic[noexec] and keep LICENSE and LIC_FILES_CHKSUM (it has SRC_URI, so it needs one)
 do_compile[noexec] = "1"
 
 do_install() {

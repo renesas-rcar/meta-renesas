@@ -1,5 +1,6 @@
 DESCRIPTION = "OMX Media Components R-Car Gen3"
-LICENSE = "CLOSED"
+LICENSE = "LicenseRef-Renesas-Proprietary"
+LIC_FILES_CHKSUM = "file://${RENESAS_LICENSE_DIR}/LicenseRef-Renesas-Proprietary;md5=64fdae4c9ea886495109ff542c136143"
 
 require include/omx-control.inc
 require include/rcar-gen3-modules-common.inc
