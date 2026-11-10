@@ -40,4 +40,4 @@ do_install_basefilesissue:append:rcar-gen5 () {
     echo >> ${D}${sysconfdir}/issue.e2
 }
 
-hostname:rcar-gen5 = "x5h"
+hostname:rcar-gen5 = "RCar-Gen5"
