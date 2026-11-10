@@ -9,6 +9,7 @@ SRC_URI = " \
     file://s2r-linux-script-removeSleep3s-increaseTaujValue.sh \
     file://tsn4_steering.sh \
     file://ufs-config-x5h.bin \
+    file://ufs-config-x5h_1G.bin \
     file://ufs-config-mdp_sandisk.bin \
     file://ufs-config-mdp_micron.bin \
     file://pcitest_dma_script.sh \
@@ -25,6 +26,7 @@ do_install() {
     install -d ${D}${ROOT_HOME}
     install -m 755 ${S}/tsn4_steering.sh ${D}${ROOT_HOME}/
     install -m 755 ${S}/ufs-config-x5h.bin ${D}${ROOT_HOME}/
+    install -m 755 ${S}/ufs-config-x5h_1G.bin ${D}${ROOT_HOME}/
     install -m 755 ${S}/ufs-config-mdp_sandisk.bin ${D}${ROOT_HOME}/
     install -m 755 ${S}/ufs-config-mdp_micron.bin ${D}${ROOT_HOME}/
     install -m 755 ${S}/pcitest_dma_script.sh ${D}${ROOT_HOME}/
