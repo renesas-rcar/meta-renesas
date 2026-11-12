@@ -16,7 +16,7 @@ DEPENDS = "linux-renesas"
 REQUIRED_DISTRO_FEATURES = "avb"
 
 SRC_URI = "git://github.com/renesas-rcar/avb-mch.git;branch=rcar-gen3;protocol=https"
-SRCREV = "3f3db75e88085e567b6be9c4fa2551ee1137f5e7"
+SRCREV = "907068142a84570b3d2b9e3f3871fa036540540f"
 
 includedir = "${RENESAS_DATADIR}/include"
 
