@@ -1,13 +1,15 @@
-require u-boot-common.inc
+require recipes-bsp/u-boot/u-boot-common.inc
 require recipes-bsp/u-boot/u-boot.inc
+
+LIC_FILES_CHKSUM = "file://Licenses/README;md5=5a7450c57ffe5ae63fd732446b988025"
 
 DEPENDS += "lzop-native srecord-native"
 
 UBOOT_URL = "git://github.com/renesas-rcar/u-boot.git"
-BRANCH = "v2020.10/rcar-5.1.0"
+BRANCH = "v2020.10/rcar-5.1.3"
 
 SRC_URI = "${UBOOT_URL};branch=${BRANCH};protocol=https"
-SRCREV = "4d0082a2c1eceb4e63f6d15a50608c6a6e6720ab"
+SRCREV = "82f94301df8539757ab4d86fcfba2ef8b9410d69"
 PV = "v2020.10+git${SRCPV}"
 
 UBOOT_SREC_SUFFIX = "srec"
