@@ -18,11 +18,7 @@ PR = "r0"
 VSP2DRIVER_URL = "git://github.com/renesas-rcar/vsp2driver.git"
 BRANCH = "rcar-gen3"
 SRC_URI = "${VSP2DRIVER_URL};branch=${BRANCH};protocol=https"
-SRCREV = "b3a116d8ce68371cac21011ca3b3190ae3576987"
-
-SRC_URI:append = "\
-    file://0001-Change-vspm-symvers-location-in-Makefile.patch \
-"
+SRCREV = "42c565263fe1a3a6661c6ed1b50286260729902a"
 
 B = "${S}/vsp2driver"
 
@@ -35,7 +31,7 @@ do_install () {
 
     # Install shared library to KERNELSRC(STAGING_KERNEL_DIR) for reference from other modules
     # This file installed in SDK by kernel-devsrc pkg.
-    install -m 644 ${B}/Module.symvers ${KERNELSRC}/vspm/vsp2.symvers
+    install -m 644 ${B}/Module.symvers ${KERNELSRC}/include/vsp2.symvers
 
     # Copy kernel module
     install -m 644 ${B}/vsp2.ko ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/
