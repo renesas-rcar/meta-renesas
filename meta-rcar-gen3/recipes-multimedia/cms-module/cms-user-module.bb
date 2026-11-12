@@ -30,31 +30,31 @@ do_install() {
 
     if [ "X${USE_CMSBCM}" = "X1" ]; then
         install -d ${D}/${includedir}/cms/bcm
-        install -m 755 ${S}/cms/bcm/${baselib}/libcmsbcm.so.3.0.2 ${D}/${libdir}
+        install -m 755 ${S}/cms/bcm/${baselib}/libcmsbcm.so.3.0.9 ${D}/${libdir}
         install -m 644 ${S}/cms/bcm/include/*.h ${D}/${includedir}/cms/bcm
 
         cd ${D}/${libdir}
-        ln -s libcmsbcm.so.3.0.2 libcmsbcm.so.1
+        ln -s libcmsbcm.so.3.0.9 libcmsbcm.so.1
         ln -s libcmsbcm.so.1 libcmsbcm.so
     fi
 
     if [ "X${USE_CMSBLC}" = "X1" ]; then
         install -d ${D}/${includedir}/cms/blc
-        install -m 755 ${S}/cms/blc/${baselib}/libcmsblc.so.3.0.2 ${D}/${libdir}
+        install -m 755 ${S}/cms/blc/${baselib}/libcmsblc.so.3.0.9 ${D}/${libdir}
         install -m 644 ${S}/cms/blc/include/*.h ${D}/${includedir}/cms/blc
 
         cd ${D}/${libdir}
-        ln -s libcmsblc.so.3.0.2 libcmsblc.so.1
+        ln -s libcmsblc.so.3.0.9 libcmsblc.so.1
         ln -s libcmsblc.so.1 libcmsblc.so
     fi
 
     if [ "X${USE_CMSDGC}" = "X1" ]; then
         install -d ${D}/${includedir}/cms/dgc
-        install -m 755 ${S}/cms/dgc/${baselib}/libcmsdgc.so.3.0.2 ${D}/${libdir}
+        install -m 755 ${S}/cms/dgc/${baselib}/libcmsdgc.so.3.0.9 ${D}/${libdir}
         install -m 644 ${S}/cms/dgc/include/*.h ${D}/${includedir}/cms/dgc
 
         cd ${D}/${libdir}
-        ln -s libcmsdgc.so.3.0.2 libcmsdgc.so.1
+        ln -s libcmsdgc.so.3.0.9 libcmsdgc.so.1
         ln -s libcmsdgc.so.1 libcmsdgc.so
     fi
 }
