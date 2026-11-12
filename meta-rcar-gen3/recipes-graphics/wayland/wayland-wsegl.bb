@@ -11,7 +11,7 @@ COMPATIBLE_MACHINE = "(r8a7795|r8a7796|r8a77965|r8a77990)"
 DEPENDS = "libgbm wayland-kms libdrm wayland wayland-native wayland-protocols"
 
 SRC_URI = "git://github.com/renesas-rcar/wayland-wsegl.git;branch=rcar_gen3_maintenance;protocol=https"
-SRCREV = "04893c0cf1104a800d65d0bd46bb9e98437389bf"
+SRCREV = "e969e77325544d3d0198b03324ff1c300a3d81c2"
 
 PACKAGES = " \
     ${PN} \
