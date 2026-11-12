@@ -10,11 +10,11 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit deploy
 
-PV = "v2.9+renesas+git${SRCPV}"
+PV = "v2.11+renesas+git${SRCPV}"
 
-BRANCH = "rcar-gen3_v2.9"
+BRANCH = "rcar_gen3_v2.11"
 SRC_URI = "git://github.com/renesas-rcar/arm-trusted-firmware.git;branch=${BRANCH};protocol=https"
-SRCREV = "9cdb21f75157fc82e8ca104aa21c4ab722383b04"
+SRCREV = "8507654ceac6df2ba98074fa0ea8423784898b19"
 
 PLATFORM = "rcar"
 
