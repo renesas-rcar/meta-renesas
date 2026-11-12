@@ -18,7 +18,7 @@ PR = "r0"
 VSPM_DRV_URL = "git://github.com/renesas-rcar/vspm_drv.git"
 BRANCH = "rcar_gen3"
 SRC_URI = "${VSPM_DRV_URL};branch=${BRANCH};protocol=https"
-SRCREV = "07787fc1168e7fe37c305aca151a6f756f35874f"
+SRCREV = "80ef8dc4df88bb72c7845cba842980a23e705f55"
 
 B = "${S}/vspm-module/files/vspm/drv"
 
@@ -31,13 +31,10 @@ do_install () {
     # Create destination directories
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/
     install -d ${D}/${includedir}
-    if [ ! -d "${KERNELSRC}/vspm" ]; then
-        install -d ${KERNELSRC}/vspm/
-    fi
 
     # Install shared library to KERNELSRC(STAGING_KERNEL_DIR) for reference from other modules
     # This file installed in SDK by kernel-devsrc pkg.
-    install -m 644 ${B}/Module.symvers ${KERNELSRC}/vspm/vspm.symvers
+    install -m 644 ${B}/Module.symvers ${KERNELSRC}/include/vspm.symvers
 
     # Install kernel module
     install -m 644 ${B}/vspm.ko ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/
