@@ -5,24 +5,21 @@ LIC_FILES_CHKSUM = " \
     file://LICENSE;md5=c1f21c4f72f372ef38a5a4aee55ec173 \
 "
 
-inherit deploy python3native
-
 COMPATIBLE_MACHINE = "(salvator-x|ulcb|ebisu|draak)"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-DEPENDS = "python3-pycryptodome-native python3-pyelftools-native python3-cryptography-native"
+DEPENDS = "python3-pyelftools-native python3-cryptography-native"
+inherit deploy python3native
 
-PV = "3.22.0+renesas+git${SRCPV}"
+PV = "4.10.0+renesas+git${SRCPV}"
 
-BRANCH = "rcar-gen3_3.22.0"
-SRCREV = "314ecf9d01073bff837cb4f6f8f3d7b10abd0258"
+BRANCH = "rcar-gen3_4.10.0"
+SRCREV = "a848a097e8e04fd2ece8550e5676064f2097c83c"
 
 SRC_URI = "git://github.com/renesas-rcar/optee_os.git;branch=${BRANCH};protocol=https"
 
 SRC_URI:append = " \
     file://0001-mk-gcc.mk-Change-the-path-to-the-library.patch \
-    file://0001-plat-rcar-Remove-redundant-delaration.patch \
-    file://0002-plat-rcar-add-no-warn-rwx-segments.patch \
 "
 
 PLATFORM = "rcar"
