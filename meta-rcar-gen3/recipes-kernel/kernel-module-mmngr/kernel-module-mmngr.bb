@@ -40,13 +40,10 @@ do_install () {
     # Create destination directories
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/
     install -d ${D}/${includedir}
-    if [ ! -d "${KERNELSRC}/mmngr" ]; then
-        install -d ${KERNELSRC}/mmngr/
-    fi
 
     # Install shared library to KERNELSRC(STAGING_KERNEL_DIR) for reference from other modules
     # This file installed in SDK by kernel-devsrc pkg.
-    install -m 644 ${B}/Module.symvers ${KERNELSRC}/mmngr/mmngr.symvers
+    install -m 644 ${B}/Module.symvers ${KERNELSRC}/include/mmngr.symvers
 
     # Install kernel module
     install -m 644 ${B}/mmngr.ko ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/
