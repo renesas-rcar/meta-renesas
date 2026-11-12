@@ -35,6 +35,12 @@ BUILDCFG_VARS:append = " SOC_FAMILY"
 # rsync is required to build kernel 5.4
 HOSTTOOLS += "sync rsync"
 
+# for openssl
+PREFERRED_VERSION_openssl = "3.5.7"
+
+# for weston
+PREFERRED_VERSION_weston = "14.0.2"
+
 # for gstreamer
 PREFERRED_VERSION_gstreamer1.0 = "${@bb.utils.contains('MACHINE_FEATURES', 'multimedia', '1.20.3', '', d)}"
 PREFERRED_VERSION_gstreamer1.0-libav = "${@bb.utils.contains('MACHINE_FEATURES', 'multimedia', '1.20.3', '', d)}"
@@ -45,5 +51,5 @@ PREFERRED_VERSION_gstreamer1.0-plugins-bad = "${@bb.utils.contains('MACHINE_FEAT
 PREFERRED_VERSION_gstreamer1.0-plugins-good = "${@bb.utils.contains('MACHINE_FEATURES', 'multimedia', '1.20.3', '', d)}"
 PREFERRED_VERSION_gstreamer1.0-plugins-ugly = "${@bb.utils.contains('MACHINE_FEATURES', 'multimedia', '1.20.3', '', d)}"
 
-# for openssl
-PREFERRED_VERSION_openssl = "3.5.7"
+# for ffmpeg
+PREFERRED_VERSION_ffmpeg = "6.1.1"
