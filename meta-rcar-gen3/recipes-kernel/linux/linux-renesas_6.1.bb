@@ -8,16 +8,16 @@ require recipes-kernel/linux/linux-yocto.inc
 require include/cas-control.inc
 require include/adsp-control.inc
 
-COMPATIBLE_MACHINE = "salvator-x|h3ulcb|m3ulcb|m3nulcb|ebisu|draak"
+COMPATIBLE_MACHINE = "salvator-x|h3ulcb|m3ulcb|m3nulcb|ebisu|draak|geist"
 
 RENESAS_BSP_URL = "git://github.com/renesas-rcar/linux-bsp.git"
-BRANCH = "${@oe.utils.conditional("USE_SAFE_RENDERING", "1", "rcar-5.1.4.rc3/saferendering.rc9", "v5.10.194/rcar-5.3.1", d)}"
+BRANCH = "${@oe.utils.conditional("USE_SAFE_RENDERING", "1", "rcar-5.1.4.rc3/saferendering.rc9", "v6.1.166/rcar-5.3.10.rc1", d)}"
 SRC_URI = "${RENESAS_BSP_URL};nocheckout=1;branch=${BRANCH};protocol=https"
 SRCREV = "${@oe.utils.conditional("USE_SAFE_RENDERING", "1", \
     "e2037726e5f6c3d6de6bc7d78b50ea9e2248a00d", \
-    "6b085f452e4578dca5ba4f2d73ba1b8e0129c29a", d)}"
+    "238fab7f754dbebb62f108ba2ea87dcb4aa987e7", d)}"
 
-LINUX_VERSION ?= "5.10.194"
+LINUX_VERSION ?= "6.1.166"
 PV = "${LINUX_VERSION}+git${SRCPV}"
 PR = "r1"
 
@@ -27,17 +27,18 @@ KBUILD_DEFCONFIG = "defconfig"
 
 SRC_URI:append = " \
     file://touch.cfg \
+    file://disable_localversion_auto.cfg \
     ${@oe.utils.conditional("USE_AVB", "1", " file://usb-video-class.cfg", "", d)} \
 "
 
-# Add module.lds
-SRC_URI:append = " \
-    file://0001-scripts-Add-module.lds-to-fix-out-of-tree-modules-bu.patch \
-"
 
-# Enable RPMSG_VIRTIO depend on ICCOM
+# Enable RPMSG_VIRTIO; device tree H3/M3-W+/M3-W/M3N depend on ICCOM
 SUPPORT_ICCOM = " \
     file://iccom.cfg \
+    file://0001-arm64-dts-renesas-r8a77951-Support-ICCOM.patch \
+    file://0001-arm64-dts-renesas-r8a77961-Support-ICCOM.patch \
+    file://0001-arm64-dts-renesas-r8a77960-Support-ICCOM.patch \
+    file://0001-arm64-dts-renesas-r8a77965-Support-ICCOM.patch \
 "
 
 SRC_URI:append = " \
@@ -57,6 +58,7 @@ SUPPORT_ADSP_ASOC = " \
     file://0004-ADSP-integrate-ADSP-sound-for-H3-M3-M3N-board.patch \
     file://0005-ADSP-add-build-for-ADSP-sound-driver.patch \
     file://0006-ADSP-integrate-ADSP-sound-for-E3-board.patch \
+    file://0007-ADSP-Fix-No-Soundcards-Found-on-H3Ne.patch \
     file://adsp.cfg \
 "
 
@@ -74,8 +76,6 @@ SRC_URI:append = " \
     ${@bb.utils.contains('MACHINE_FEATURES', 'usb3', 'file://usb3.cfg', 'file://disable_fw_loader_user_helper.cfg', d)} \
 "
 
-# Work-around to fix perf build error
-SRC_URI:append = " file://init_disassemble_info-signature-changes-causes-compile-failures.patch"
 
 do_download_firmware () {
     install -d ${STAGING_KERNEL_DIR}/firmware
