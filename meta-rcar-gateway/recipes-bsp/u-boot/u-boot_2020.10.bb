@@ -1,15 +1,17 @@
-require u-boot-common.inc
-require u-boot.inc
+require recipes-bsp/u-boot/u-boot-common.inc
+require recipes-bsp/u-boot/u-boot.inc
+
+LIC_FILES_CHKSUM = "file://Licenses/README;md5=5a7450c57ffe5ae63fd732446b988025"
 
 COMPATIBLE_MACHINE = "(spider|s4sk)"
 
 DEPENDS += "lzop-native srecord-native"
 
 UBOOT_URL = "git://github.com/renesas-rcar/u-boot.git"
-BRANCH = "v2020.10/rcar-5.1.1.rc9.2"
+BRANCH = "v2020.10/rcar-5.1.1.rc9.3"
 
 SRC_URI = "${UBOOT_URL};branch=${BRANCH};protocol=https"
-SRCREV = "29b42c1fb0ce63fabffaa821aac894f60e52da1c"
+SRCREV = "15ff5608d61ffdf3e8e6bdfd4e16d7d6ea721b2d"
 PV = "v2020.10+git${SRCPV}"
 
 UBOOT_SREC_SUFFIX = "srec"
@@ -26,10 +28,10 @@ do_deploy:append() {
                 j=$(expr $j + 1);
                 if [ $j -eq $i ]
                 then
-                    type=${type#*_}
-                    install -m 644 ${B}/${config}/${UBOOT_SREC} ${DEPLOYDIR}/u-boot-elf-${type}-${PV}-${PR}.${UBOOT_SREC_SUFFIX}
+                    type_trimmed=${type#*_}
+                    install -m 644 ${B}/${config}-${type}/${UBOOT_SREC} ${DEPLOYDIR}/u-boot-elf-${type}-${PV}-${PR}.${UBOOT_SREC_SUFFIX}
                     cd ${DEPLOYDIR}
-                    ln -sf u-boot-elf-${type}-${PV}-${PR}.${UBOOT_SREC_SUFFIX} u-boot-elf-${type}.${UBOOT_SREC_SUFFIX}
+                    ln -sf u-boot-elf-${type}-${PV}-${PR}.${UBOOT_SREC_SUFFIX} u-boot-elf-${type_trimmed}.${UBOOT_SREC_SUFFIX}
                 fi
             done
             unset j
