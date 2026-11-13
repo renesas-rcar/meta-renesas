@@ -7,12 +7,11 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 inherit deploy
 
-BRANCH = "rcar-s4_v2.5"
+BRANCH = "rcar-s4_v2.11"
 SRC_URI = "git://github.com/renesas-rcar/arm-trusted-firmware.git;branch=${BRANCH};protocol=https"
-SRC_URI += " file://0001-Makefile-Disable-linker-warning.patch"
-SRCREV = "c005892fdd83a08c363a4cb83ebf7c87386029a3"
+SRCREV = "fdeaf1c00dd55b1151897d202441e5fa8797d65c"
 
-PV = "v2.5+renesas+git${SRCPV}"
+PV = "v2.11+renesas+git${SRCPV}"
 
 COMPATIBLE_MACHINE = "(spider|s4sk)"
 PLATFORM = "rcar_gen4"
@@ -29,7 +28,7 @@ LD[unexport] = "1"
 
 do_compile() {
     oe_runmake distclean
-    oe_runmake bl31 rcar_srecord PLAT=${PLATFORM} SPD=opteed MBEDTLS_COMMON_MK=1 ${ATFW_OPT}
+    oe_runmake bl31 rcar_srecord PLAT=${PLATFORM} SPD=opteed MBEDTLS_COMMON_MK=1 ${ATFW_OPT} MARCH_DIRECTIVE="-march=armv8.2-a+crypto"
 }
 
 # do_install() nothing
