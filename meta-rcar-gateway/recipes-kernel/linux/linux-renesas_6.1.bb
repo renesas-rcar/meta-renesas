@@ -7,21 +7,20 @@ require recipes-kernel/linux/linux-yocto.inc
 COMPATIBLE_MACHINE = "spider|s4sk"
 
 RENESAS_BSP_URL = " \
-    git://github.com/renesas-rcar/linux-bsp.git"
-BRANCH = "v5.10.41/rcar-5.1.7.rc11.2"
-SRCREV = "0fc797171e95ae55eca74bceff6679b162dec47b"
+     git://github.com/renesas-rcar/linux-bsp.git"
+BRANCH = "v6.1.166/rcar-5.3.9.rc2"
+SRCREV = "8b96dd8a62bca4c74b4817b63e3f5d6920ba9d89"
 
 SRC_URI = "${RENESAS_BSP_URL};nocheckout=1;branch=${BRANCH};protocol=https \
     file://0001-arm64-dts-renesas-r8a779f0-Add-Native-device-support.patch \
     file://0002-arm64-dts-renesas-r8a779f0-Enable-IPMMU-main-and-HC-.patch \
     file://0003-arm64-dts-renesas-r8a779f0-Enable-IPMMU-for-PCIe0-1.patch \
     file://0004-arm64-dts-renesas-r8a779f0-Enable-IPMMU-for-eMMC.patch \
-    file://init_disassemble_info-signature-changes-causes-compile-failures.patch \
     file://ufs.cfg \
     file://r8a779f0_ufs.bin \
 "
 
-LINUX_VERSION ?= "5.10.41"
+LINUX_VERSION ?= "6.1.166"
 PV = "${LINUX_VERSION}+git${SRCPV}"
 PR = "r1"
 

@@ -1,6 +1,6 @@
-From af94cb546b02331aecf0e32500684437b2aec4b1 Mon Sep 17 00:00:00 2001
-From: Tam Nguyen <tam.nguyen.xa@renesas.com>
-Date: Thu, 29 Dec 2022 19:58:41 +0700
+From c5c42354ec7a59d6c178c0d86239a48061a05a92 Mon Sep 17 00:00:00 2001
+From: Thanh Le <thanh.le.xv@renesas.com>
+Date: Sat, 16 May 2026 14:38:54 +0700
 Subject: [PATCH] arm64: dts: renesas: r8a779f0: Add Native device support
 
 In SDK package, UIO devices were enabled by default, Native devices
@@ -24,18 +24,17 @@ Signed-off-by: Tam Nguyen <tam.nguyen.xa@renesas.com>
  create mode 100644 arch/arm64/boot/dts/renesas/r8a779f0-spider-native.dts
 
 diff --git a/arch/arm64/boot/dts/renesas/Makefile b/arch/arm64/boot/dts/renesas/Makefile
-index 1499361d6ecf..a2d2bb296b28 100644
+index c6700ca6697a..c4149a6afc16 100644
 --- a/arch/arm64/boot/dts/renesas/Makefile
 +++ b/arch/arm64/boot/dts/renesas/Makefile
-@@ -74,6 +74,7 @@ dtb-$(CONFIG_ARCH_R8A779A0) += r8a779a0-falcon.dtb
- dtb-$(CONFIG_ARCH_R8A779G0) += r8a779g0-whitehawk.dtb
+@@ -115,6 +115,7 @@ dtb-$(CONFIG_ARCH_R8A77980) += r8a77980-es2-v3hsk.dtb
  
- dtb-$(CONFIG_ARCH_R8A779F0) += r8a779f0-spider.dtb
+ dtb-$(CONFIG_ARCH_R8A779F0) += r8a779f0-spider.dtb r8a779f0-spider-eth-2500.dtb
  dtb-$(CONFIG_ARCH_R8A779F0) += r8a779f0-s4sk.dtb
 +dtb-$(CONFIG_ARCH_R8A779F0) += r8a779f0-spider-native.dtb
  
- dtb-$(CONFIG_ARCH_R8A77970) += r8a77970-eagle-function.dtb
- dtb-$(CONFIG_ARCH_R8A77970) += r8a77970-es1-eagle.dtb r8a77970-es1-eagle-function.dtb
+ dtb-$(CONFIG_ARCH_R8A779G0) += r8a779g0-white-hawk.dtb
+ 
 diff --git a/arch/arm64/boot/dts/renesas/r8a779f0-native.dtsi b/arch/arm64/boot/dts/renesas/r8a779f0-native.dtsi
 new file mode 100644
 index 000000000000..92185faf86a5
@@ -273,5 +272,5 @@ index 000000000000..25042d5f40f2
 +	model = "Renesas Spider Native driver based on r8a779f0";
 +};
 -- 
-2.25.1
+2.34.1
 
