@@ -13,7 +13,7 @@ BRANCH:rcar-gen5-evb = "rcar_gen5_2.12.0"
 SRC_URI = "git://github.com/renesas-rcar/arm-trusted-firmware.git;branch=${BRANCH};protocol=https"
 
 SRCREV:rcar-gen5-vpf = "d241e3cedf24854b43a9b212e5e203d84e406de9"
-SRCREV:rcar-gen5-evb = "759a08949681c56214837ab6d2ef0defad4e60f7"
+SRCREV:rcar-gen5-evb = "a4e80c045581f93ef691b5aa232ac75eecd24f94"
 
 PV = "v2.5+renesas+git${SRCPV}"
 
