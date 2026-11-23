@@ -12,7 +12,7 @@ inherit deploy python3native
 PV = "4.4+renesas+git${SRCPV}"
 
 BRANCH = "rcar-gen5_4.4.0"
-SRCREV = "80100e5d0638023ed70524b724b793f30cf8ef0f"
+SRCREV = "c3d7757c1f57249a2d2e88ef92ba5e3b7d2fe372"
 
 SRC_URI = " \
     git://github.com/renesas-rcar/optee_os.git;branch=${BRANCH};protocol=https \
