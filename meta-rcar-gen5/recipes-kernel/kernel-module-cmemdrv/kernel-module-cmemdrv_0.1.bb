@@ -26,4 +26,4 @@ do_install:append () {
 # Machine specific autoload configuration
 KERNEL_MODULE_AUTOLOAD += "cmemdrv"
 KERNEL_MODULE_PROBECONF += "cmemdrv"
-module_conf_cmemdrv = "options cmemdrv bsize=0x18000000"
+module_conf_cmemdrv = "options cmemdrv bsize=0xf00000"
