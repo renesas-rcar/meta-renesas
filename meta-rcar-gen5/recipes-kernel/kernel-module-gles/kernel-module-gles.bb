@@ -15,7 +15,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 require include/rcar-gfx-common.inc
 
 SRC_URI:rcar-gen5-evb = "${GFX_URL}/raw/${BRANCH}/gfxdrv/GSX_KM_X5H.tar.bz2;\
-sha256sum=3f00b6d29ba994bc4c0a19c966997a69a1aa9a104cae7eec578c3bd2d85c131f"
+sha256sum=9b658bcfb9ee25e029492a968ad59d9e72f8d585a887e13de6d9e598d2deec8a"
 
 SRC_URI:rcar-gen5-vpf = "${GFX_URL}/raw/${BRANCH}/gfxdrv/GSX_KM_X5H.tar.bz2;\
 sha256sum=3aa00b7ec70ec4fd1a976a82943a8e8e3ab6c5d3cd52ebd09e9a65dab1815861"
